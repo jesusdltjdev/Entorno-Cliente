@@ -2,17 +2,7 @@
 
 **Autor:** Jesús Enrique de la Torre Jiménez · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+En este repositorio tenemos el archivo index.html con la página principal y app.js con los scripts. Abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).
 
 ## Capturas
 
@@ -20,40 +10,55 @@
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+Se ve el nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+Ambos tienen dos manejadores por boton, la diferencia reside en que el último manejador de ".onclick" reescribe los demás. Mientras que "addEventListener", permite que múltiples manejadores escuchen un solo objeto.
+
+e.key produce la tecla con el layout del sistema operativo con los modificadores activos. e.code, indica la posición física de la tecla según el layout US QWERTY. Por ejemplo al introducir una Ñ, e.key muestra Ñ y e.code la tecla en la misma posición en el layout US QWERTY "semicolon". 
+
+e.preventDefault() impide que el carácter no numérico se escriba en el campo de texto. 
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
 <img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+1. captura en exterior: el evento entra por la caja más externa.
+2. captura en medio: sigue bajando.
+3. captura en interior: llega a la caja donde se hizo clic.
+4. burbujeo en interior: empieza a subir.
+5. burbujeo en medio: stopPropagation() corta la subida, así que exterior no recibe el burbujeo y no sale una sexta línea.
+
+Target es el elemento donde se hizo clic. Es fijo durante todo el recorrido y aquí siempre es interior.
+currentTarget es el elemento cuyo manejador se está ejecutando en ese momento. Cambia en cada paso: exterior, medio, interior.
+
+Las ideas nuevas no tienen manejador propio. El único manejador está en #ideas (la lista). Cuando pulsas una idea, el clic sube hasta esa lista y allí se ejecuta el manejador, que usa e.target para saber qué idea se pulsó. Como el manejador está en el padre y no en cada <li>, las ideas añadidas después también funcionan.
 
 ### d) Ejercicio 5: expresiones regulares
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+Correctos (verde): DNI 12345678Z, teléfono 612888888 y correo nombre@dominio.es.
+Incorrectos (rojo):
+Código postal 1234567Z: tiene 7 caracteres y una letra. La regla pide exactamente 5 cifras.
+Matrícula 1234 ÑÑ: la Ñ no está en la lista de consonantes permitidas, así que falla.
+Texto: se ocultan 3 teléfonos (612345678, 958123456 y 711222333), y el aviso dice «Teléfonos ocultados: 3».
 
 ### e) Ejercicio 6: preferencias en cookies
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+Se guarda document.cookie: nombre=Jesus%20de%20la%20Torre; tema=oscuro
+
+max-age: duración en segundos. path=/: válida en todo el sitio. SameSite=Lax: no se envía desde otros sitios. Se borra con max-age=0.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
-
-## Fuentes
-
-- [Título de la página](https://enlace-a-la-fuente)
+El burbujeo hace que el clic suba hasta un padre, y con la delegación un solo manejador atiende a todos los hijos, también a los nuevos. La regex solo mira el formato, no si el dato existe, y el usuario puede saltarse el JavaScript. En una cookie guardaría preferencias como el nombre o el tema. Nunca guardaría contraseñas, DNI ni datos bancarios.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+Se ha usado claude Haiku 5.5 para revisar el código y la redacción del archivo README.md
