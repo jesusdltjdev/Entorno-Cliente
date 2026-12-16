@@ -22,7 +22,7 @@ La carta muestra la bebida `Especial Jesús` con un precio de 1,50 € (1 € m�
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+Al quitar `Especial Jesús` con su botón `×`, el pedido llama a `notificar()` y avisa a los cuatro observadores suscritos: `pintarPedido` vuelve a pintar la lista `#lineas` con las 2 bebidas restantes y actualiza `#total` a 3,60 €; `pintarContador` cambia `#contador` a `2 bebidas`; `anotar` añade una nueva línea arriba en `#registro` con la hora y el nuevo estado (`2 bebidas, 3,60 €`); y `firmar` actualiza `#firma` a `Te atiende Jesús · 2 bebidas`.
 
 ## Uso de IA
 
